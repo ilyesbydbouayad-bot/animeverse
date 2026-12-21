@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AnimeVerse - Découvre tes animes préférés.">
+    <title>AnimeVerse | Découvre ton prochain anime</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo" onclick="backToHome()">
+        ANIME<span>VERSE</span>
+    </a>
+    <nav>
+        <a href="#homePage" onclick="backToHome()">Accueil</a>
+        <a href="#catalogue" onclick="backToHome()">Catalogue</a>
+        <a href="#topSection" onclick="backToHome()">Top 10</a>
+        <a href="#favoritesSection" onclick="backToHome()">Favoris</a>
+    </nav>
+    <button class="menu-button" id="menuButton" aria-label="Ouvrir le menu">☰</button>
+</header>
+
+<main id="homePage">
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">TON UNIVERS ANIME</span>
+            <h1>EXPLORE.<br><span>DISCOVER.</span><br>REPEAT.</h1>
+            <p>Découvre des univers incroyables et trouve ton prochain anime préféré.</p>
+            <a href="#catalogue" class="primary-button">Explorer le catalogue ↗</a>
+        </div>
+        <div class="hero-decoration">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-symbol">A</div>
+            <span class="floating-text">ANIMEVERSE</span>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-item"><strong id="animeCount">49</strong><span>ANIMES</span></div>
+        <div class="stat-item"><strong id="favoriteCount">0</strong><span>FAVORIS</span></div>
+        <div class="stat-item"><strong>∞</strong><span>UNIVERS À DÉCOUVRIR</span></div>
+    </section>
+
+    <section class="section" id="catalogue">
+        <div class="section-heading">
+            <div><span class="section-label">COLLECTION</span><h2>Catalogue <span>Anime</span></h2></div>
+            <span class="section-count">49 TITRES</span>
+        </div>
+        <div class="search-wrapper">
+            <span>⌕</span>
+            <input type="search" id="searchInput" placeholder="Rechercher un anime...">
+        </div>
+        <div class="filters">
+            <button class="filter-button active" data-genre="Tous">Tous</button>
+            <button class="filter-button" data-genre="Action">Action</button>
+            <button class="filter-button" data-genre="Aventure">Aventure</button>
+            <button class="filter-button" data-genre="Fantastique">Fantastique</button>
+            <button class="filter-button" data-genre="Drame">Drame</button>
+            <button class="filter-button" data-genre="Comédie">Comédie</button>
+            <button class="filter-button" data-genre="Sport">Sport</button>
+        </div>
+        <div class="anime-grid" id="animeGrid"></div>
+        <p class="empty-message" id="emptySearch" hidden>Aucun anime trouvé.</p>
+    </section>
+
+    <section class="section top-section" id="topSection">
+        <div class="section-heading">
+            <div><span class="section-label">LES MIEUX NOTÉS</span><h2>Top <span>10</span></h2></div>
+        </div>
+        <div class="top-list" id="topList"></div>
+    </section>
+
+    <section class="section" id="favoritesSection">
+        <div class="section-heading">
+            <div><span class="section-label">TA COLLECTION</span><h2>Mes <span>Favoris</span></h2></div>
+        </div>
+        <div class="anime-grid" id="favoriteGrid"></div>
+        <p class="empty-message" id="emptyFavorites">Tu n'as pas encore ajouté d'anime à tes favoris.</p>
+    </section>
+</main>
+
+<main id="detailsPage" hidden>
+    <section class="details-container">
+        <button class="back-button" id="backButton">← Retour au catalogue</button>
+        <div class="details-banner" id="detailsBanner"></div>
+        <div class="details-layout">
+            <div class="details-poster"><img id="detailsImage" src="" alt="Affiche de l'anime"></div>
+            <div class="details-content">
+                <span class="section-label">FICHE ANIME</span>
+                <h1 id="detailsTitle">Anime</h1>
+                <div class="details-meta">
+                    <span id="detailsRating">★ 0</span>
+                    <span id="detailsStatus">Statut</span>
+                    <span id="detailsEpisodes">0 épisodes</span>
+                </div>
+                <div class="details-genres" id="detailsGenres"></div>
+                <p id="detailsDescription"></p>
+                <button class="primary-button" id="detailsFavorite">☆ Ajouter aux favoris</button>
+            </div>
+        </div>
+
+        <section class="episodes-section">
+            <div class="section-heading">
+                <div><span class="section-label">CONTENU</span><h2>Liste des <span>épisodes</span></h2></div>
+            </div>
+            <div id="episodeList" class="episode-list"></div>
+        </section>
+
+        <section class="player-section" id="playerSection" hidden>
+            <h2 id="playerTitle">Lecteur vidéo</h2>
+            <div class="video-container">
+                <video id="animePlayer" controls playsinline preload="metadata"></video>
+                <iframe
+                    id="animeFrame"
+                    title="Lecteur vidéo AnimeVerse"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowfullscreen
+                    hidden>
+                </iframe>
+                <p id="playerMessage" class="player-message">
+                    Sélectionne un épisode pour commencer.
+                </p>
+            </div>
+        </section>
+    </section>
+</main>
+
+<footer>
+    <a href="#" class="logo">ANIME<span>VERSE</span></a>
+    <p>Découvre ton prochain univers.</p>
+    <p class="copyright">© 2026 AnimeVerse — Projet personnel de découverte d'animes.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
